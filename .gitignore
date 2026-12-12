@@ -1,0 +1,11 @@
+﻿.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+storage/uploads/*
+storage/exports/*
+!storage/uploads/.gitkeep
+!storage/exports/.gitkeep
+.vscode/
+.idea/
