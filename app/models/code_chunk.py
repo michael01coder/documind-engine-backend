@@ -1,8 +1,20 @@
-﻿import uuid
+import uuid
+
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import Column, DateTime, Float, ForeignKey, Index, Integer, String, Text, func
+from sqlalchemy import (
+    Column,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    func,
+)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import relationship
+
 from app.core.config import settings
 from app.db.database import Base
 
@@ -10,8 +22,18 @@ from app.db.database import Base
 class CodeChunkModel(Base):
     __tablename__ = "code_chunks"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, server_default=func.gen_random_uuid())
-    snapshot_id = Column(UUID(as_uuid=True), ForeignKey("code_snapshots.id", ondelete="CASCADE"), nullable=False, index=True)
+    id = Column(
+        UUID(as_uuid=True),
+        primary_key=True,
+        default=uuid.uuid4,
+        server_default=func.gen_random_uuid(),
+    )
+    snapshot_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("code_snapshots.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
     file_path = Column(String(512), nullable=False)
     language = Column(String(64), nullable=True)
     symbol_name = Column(String(255), nullable=False)
@@ -25,7 +47,9 @@ class CodeChunkModel(Base):
     centrality_score = Column(Float, server_default="0.0", nullable=False)
     metadata_json = Column(JSONB, nullable=True)
     embedding = Column(Vector(settings.embedding_dim), nullable=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
 
     snapshot = relationship("CodeSnapshotModel", back_populates="chunks")
 

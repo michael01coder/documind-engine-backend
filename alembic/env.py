@@ -1,11 +1,11 @@
 import os
 from logging.config import fileConfig
 
-from alembic import context
 from dotenv import load_dotenv
 from sqlalchemy import engine_from_config, pool
 
 import app.models  # noqa: F401
+from alembic import context
 from app.db.database import Base
 
 # this is the Alembic Config object, which provides
@@ -28,7 +28,9 @@ target_metadata = Base.metadata
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode."""
-    url = config.attributes.get("connection_string") or config.get_main_option("sqlalchemy.url")
+    url = config.attributes.get("connection_string") or config.get_main_option(
+        "sqlalchemy.url"
+    )
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -42,7 +44,9 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
-    url = config.attributes.get("connection_string") or config.get_main_option("sqlalchemy.url")
+    url = config.attributes.get("connection_string") or config.get_main_option(
+        "sqlalchemy.url"
+    )
     connectable = engine_from_config(
         {"sqlalchemy.url": url},
         prefix="sqlalchemy.",
@@ -50,9 +54,7 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
+        context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():
             context.run_migrations()
