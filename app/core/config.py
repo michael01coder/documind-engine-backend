@@ -1,5 +1,6 @@
-﻿import os
+import os
 from dataclasses import dataclass
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -45,8 +46,12 @@ def load_settings() -> Settings:
 
     return Settings(
         database_url=database_url,
-        ollama_base_url=(os.getenv("OLLAMA_BASE_URL") or "http://localhost:11434").strip().rstrip("/"),
-        embedding_model=(os.getenv("EMBEDDING_MODEL") or "qwen3-embedding:0.6b").strip(),
+        ollama_base_url=(os.getenv("OLLAMA_BASE_URL") or "http://localhost:11434")
+        .strip()
+        .rstrip("/"),
+        embedding_model=(
+            os.getenv("EMBEDDING_MODEL") or "qwen3-embedding:0.6b"
+        ).strip(),
         embedding_dim=_get_int_env("EMBEDDING_DIM", 768),
         llm_model=(os.getenv("LLM_MODEL") or "qwen2.5-coder:7b").strip(),
         ollama_timeout_seconds=_get_float_env("OLLAMA_TIMEOUT_SECONDS", 180.0),
