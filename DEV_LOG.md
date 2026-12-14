@@ -30,4 +30,4 @@
   - Added `MAX_ARCHIVE_ENTRIES` to limit total ZIP entries.
   - Added initial extraction tests in `tests/test_zip_extractor.py`.
 - **Verified By:** 6 ZIP extractor tests passed.
-- **Next Step:** Complete ZIP extractor review, security testing, full test suite, and CI validation before merging into `main`.
+- **Next Step:** Implement AST 
