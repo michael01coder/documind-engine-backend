@@ -73,16 +73,14 @@ def test_rejects_corrupt_archive(tmp_path: Path) -> None:
     with pytest.raises(ZipExtractionError, match="not a valid ZIP"):
         extract_zip(archive, tmp_path / "extracted")
 
+
 def test_rejects_archive_with_too_many_entries(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     archive = _make_zip(
         tmp_path / "many_files.zip",
-        {
-            f"file_{i}.py": b"print('hello')"
-            for i in range(10)
-        },
+        {f"file_{i}.py": b"print('hello')" for i in range(10)},
     )
 
     monkeypatch.setattr(

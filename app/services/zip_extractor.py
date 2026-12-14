@@ -138,7 +138,9 @@ def _skip_reason(relative_path: Path, is_directory: bool) -> str | None:
     parts = relative_path.parts
     lowered_parts = tuple(part.lower() for part in parts)
 
-    if any(part in IGNORED_DIRECTORIES for part in lowered_parts[:-1] if not is_directory):
+    if any(
+        part in IGNORED_DIRECTORIES for part in lowered_parts[:-1] if not is_directory
+    ):
         return "ignored directory"
     if is_directory and any(part in IGNORED_DIRECTORIES for part in lowered_parts):
         return "ignored directory"
@@ -196,7 +198,9 @@ def extract_zip(
         try:
             zip_file = zipfile.ZipFile(archive)
         except (OSError, zipfile.BadZipFile) as exc:
-            raise ZipExtractionError("Uploaded file is not a valid ZIP archive.") from exc
+            raise ZipExtractionError(
+                "Uploaded file is not a valid ZIP archive."
+            ) from exc
 
         with zip_file:
             entries: list[_ArchiveEntry] = []
@@ -277,7 +281,10 @@ def extract_zip(
 
                 output_path.parent.mkdir(parents=True, exist_ok=True)
                 bytes_written = 0
-                with zip_file.open(entry.info, "r") as source, output_path.open("xb") as target_file:
+                with (
+                    zip_file.open(entry.info, "r") as source,
+                    output_path.open("xb") as target_file,
+                ):
                     while chunk := source.read(1024 * 1024):
                         bytes_written += len(chunk)
                         if bytes_written > entry.info.file_size:
