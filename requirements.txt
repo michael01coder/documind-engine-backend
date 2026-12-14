@@ -11,3 +11,4 @@ httpx
 tree-sitter
 tree-sitter-language-pack
 python-docx
+pytest

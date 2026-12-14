@@ -35,6 +35,11 @@ class Settings:
     llm_temperature: float
     max_zip_mb: int
     max_file_count: int
+    max_extracted_mb: int
+    max_single_file_mb: int
+    max_compression_ratio: float
+    max_directory_depth: int
+    max_archive_entries: int
     storage_dir: str
     cors_origins: tuple[str, ...]
 
@@ -58,6 +63,11 @@ def load_settings() -> Settings:
         llm_temperature=_get_float_env("LLM_TEMPERATURE", 0.15),
         max_zip_mb=_get_int_env("MAX_ZIP_MB", 50),
         max_file_count=_get_int_env("MAX_FILE_COUNT", 1500),
+        max_extracted_mb=_get_int_env("MAX_EXTRACTED_MB", 250),
+        max_single_file_mb=_get_int_env("MAX_SINGLE_FILE_MB", 10),
+        max_compression_ratio=_get_float_env("MAX_COMPRESSION_RATIO", 100.0),
+        max_directory_depth=_get_int_env("MAX_DIRECTORY_DEPTH", 20),
+        max_archive_entries=_get_int_env("MAX_ARCHIVE_ENTRIES", 5000),
         storage_dir=(os.getenv("STORAGE_DIR") or "storage").strip(),
         cors_origins=_get_cors_origins("CORS_ORIGINS", DEFAULT_CORS_ORIGINS),
     )
