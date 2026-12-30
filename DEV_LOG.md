@@ -34,7 +34,7 @@
 
 ## 2026-12-30 — Phase 2.3: ZIP Extractor Hardening
 - **Branch:** `feature/zip-extractor-hardening`
-- **Commit:** `feat(zip): prevent duplicate archive path extraction`
+- **Commit:** `feat(zip): prevent duplicate archive path extraction`, `git commit -m "style(zip): format extractor security tests`, `test(zip): complete extraction security verification`
 - **What Changed:**
   - Added duplicate archive path detection.
   - Added case-insensitive path comparison using `casefold()` for cross-platform protection.
