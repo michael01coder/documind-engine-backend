@@ -216,8 +216,22 @@ def extract_zip(
                     f"Maximum allowed is {settings.max_archive_entries}."
                 )
 
+            # Track normalized paths to prevent duplicate archive members.
+            seen_paths: set[str] = set()
+
             for info in archive_entries:
                 relative_path = _archive_relative_path(info.filename)
+
+                # Normalize separators and case for cross-platform comparison.
+                normalized_path = relative_path.as_posix().casefold()
+
+                if normalized_path in seen_paths:
+                    raise ZipExtractionError(
+                        f"Archive contains duplicate paths: {info.filename!r}"
+                    )
+
+                seen_paths.add(normalized_path)
+
                 is_directory = info.is_dir() or info.filename.endswith(("/", "\\"))
 
                 if info.flag_bits & 0x1:

@@ -20,9 +20,9 @@
 - **Verified By:** `alembic upgrade head` succeeded, `\dt` / `\di` confirmed all tables and `ix_code_chunks_embedding_hnsw`, and `GET /health` returned HTTP 200.
 - **Next Step:** Implement safe `.zip` archive extraction & ignore filtering on `feature/zip-extractor`.
 
-## 2026-12-15 — Phase 2: ZIP Extractor (In Progress)
+## 2026-12-15 — Phase 2: ZIP Extractor 
 - **Branch:** `feature/zip-extractor`
-- **Commit:** Pending
+- **Commit:** `feat(zip): add secure ZIP extraction with archive limits`
 - **What Changed:**
   - Added configurable ZIP extraction limits in `app/core/config.py` and `.env.example`.
   - Created `app/services/zip_extractor.py` for secure ZIP extraction.
@@ -30,4 +30,15 @@
   - Added `MAX_ARCHIVE_ENTRIES` to limit total ZIP entries.
   - Added initial extraction tests in `tests/test_zip_extractor.py`.
 - **Verified By:** 6 ZIP extractor tests passed.
-- **Next Step:** Implement AST 
+- **Next Step:** Zip extraction hardening
+
+## 2026-12-30 — Phase 2.3: ZIP Extractor Hardening
+- **Branch:** `feature/zip-extractor-hardening`
+- **Commit:** `feat(zip): prevent duplicate archive path extraction`
+- **What Changed:**
+  - Added duplicate archive path detection.
+  - Added case-insensitive path comparison using `casefold()` for cross-platform protection.
+  - Added tests for duplicate and case-insensitive duplicate ZIP entries.
+  - Verified duplicate entries are rejected before extraction.
+- **Verified By:** 8 ZIP extractor tests passed. Ruff and Python compilation checks passed.
+- **Next Step:** Continue ZIP extraction security testing, failure handling, cleanup, and remaining Phase 2 integration work.
