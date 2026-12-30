@@ -97,6 +97,7 @@ def test_rejects_archive_with_too_many_entries(
     ):
         extract_zip(archive, tmp_path / "extracted")
 
+
 def test_rejects_duplicate_archive_paths(tmp_path: Path) -> None:
     archive = tmp_path / "duplicate.zip"
 
