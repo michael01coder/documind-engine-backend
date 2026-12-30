@@ -96,3 +96,36 @@ def test_rejects_archive_with_too_many_entries(
         match="Maximum allowed is 5",
     ):
         extract_zip(archive, tmp_path / "extracted")
+
+def test_rejects_duplicate_archive_paths(tmp_path: Path) -> None:
+    archive = tmp_path / "duplicate.zip"
+
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("project/app.py", b"first")
+        zf.writestr("project/app.py", b"second")
+
+    with pytest.raises(
+        ZipExtractionError,
+        match="duplicate paths",
+    ):
+        extract_zip(archive, tmp_path / "extracted")
+
+    assert not (tmp_path / "extracted").exists()
+
+
+def test_rejects_case_insensitive_duplicate_paths(
+    tmp_path: Path,
+) -> None:
+    archive = tmp_path / "case_duplicate.zip"
+
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("project/App.py", b"first")
+        zf.writestr("project/app.py", b"second")
+
+    with pytest.raises(
+        ZipExtractionError,
+        match="duplicate paths",
+    ):
+        extract_zip(archive, tmp_path / "extracted")
+
+    assert not (tmp_path / "extracted").exists()
