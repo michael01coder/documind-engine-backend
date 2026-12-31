@@ -42,8 +42,12 @@ class ParserRegistry:
 def _build_default_registry() -> ParserRegistry:
     from app.services.ast.parsers.csharp import CSharpParser
     from app.services.ast.parsers.java import JavaParser
-    from app.services.ast.parsers.javascript import JavaScriptParser, TypeScriptParser
+    from app.services.ast.parsers.javascript import (
+        JavaScriptParser,
+        TypeScriptParser,
+    )
     from app.services.ast.parsers.python import PythonParser
+    from app.services.ast.parsers.vbnet import VBNetParser
 
     result = ParserRegistry()
     result.register(PythonParser())
@@ -51,6 +55,7 @@ def _build_default_registry() -> ParserRegistry:
     result.register(TypeScriptParser())
     result.register(JavaParser())
     result.register(CSharpParser())
+    result.register(VBNetParser())
     return result
 
 
