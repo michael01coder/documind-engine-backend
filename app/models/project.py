@@ -1,6 +1,15 @@
 import uuid
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import (
+    Column,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 
@@ -33,6 +42,11 @@ class ProjectModel(Base):
 
 class CodeSnapshotModel(Base):
     __tablename__ = "code_snapshots"
+    __table_args__ = (
+        UniqueConstraint(
+            "project_id", "version_number", name="uq_code_snapshots_project_version"
+        ),
+    )
 
     id = Column(
         UUID(as_uuid=True),
