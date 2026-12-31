@@ -43,3 +43,14 @@
 - **Verified By:** 8 ZIP extractor tests passed. Ruff and Python compilation checks passed.
 - **Next Step:** Continue ZIP extraction security testing, failure handling, cleanup, and remaining Phase 2 integration work.
 
+## 2026-12-31 — Project CRUD Implementation
+- **Branch:** `feature/project-crud`
+- **Commit:** `feat(api): implement project CRUD endpoints`
+- **What Changed:**
+  - Implemented Project CRUD endpoints for creating, listing, retrieving, updating, and deleting projects.
+  - Added Pydantic request and response schemas.
+  - Implemented SQLAlchemy-based project database operations.
+  - Integrated the Project router with FastAPI.
+  - Added API tests for Project CRUD operations.
+- **Verified By:** All Project CRUD operations successfully tested against PostgreSQL through Swagger. Ruff and Python compilation checks passed.
+- **Next Step:** Implement Snapshot CRUD and project version management.
