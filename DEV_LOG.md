@@ -106,3 +106,15 @@
   - Added parser tests for both languages, including syntax-error handling.
 - **Verified By:** 18 AST tests passed. Ruff and Python compilation checks passed.
 - **Next Step:** Implement VB.NET AST parsing and complete multi-language AST integration.
+
+## 2026-12-31 — Phase 3.5: VB.NET AST Parser
+- **Branch:** feature/vbnet-ast
+- **What Changed:**
+  - Added VB.NET Tree-sitter parser.
+  - Added extraction for classes, interfaces, modules, methods, properties, constructors and enums.
+  - Added namespace and nested class handling.
+  - Integrated VB.NET extensions into the parser registry.
+  - Added parser and registry tests.
+- **Verified By:** AST tests, Ruff and Python compilation checks passed.
+- **Next Step:** Multi-language AST integration and dependency analysis.
+
