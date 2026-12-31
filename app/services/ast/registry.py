@@ -40,6 +40,8 @@ class ParserRegistry:
 
 
 def _build_default_registry() -> ParserRegistry:
+    from app.services.ast.parsers.csharp import CSharpParser
+    from app.services.ast.parsers.java import JavaParser
     from app.services.ast.parsers.javascript import JavaScriptParser, TypeScriptParser
     from app.services.ast.parsers.python import PythonParser
 
@@ -47,6 +49,8 @@ def _build_default_registry() -> ParserRegistry:
     result.register(PythonParser())
     result.register(JavaScriptParser())
     result.register(TypeScriptParser())
+    result.register(JavaParser())
+    result.register(CSharpParser())
     return result
 
 

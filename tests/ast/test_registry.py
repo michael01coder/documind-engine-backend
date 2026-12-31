@@ -51,3 +51,8 @@ def test_registry_rejects_conflicting_extension():
     local_registry.register(ParserA())
     with pytest.raises(ValueError):
         local_registry.register(ParserB())
+
+
+def test_java_and_csharp_extensions_are_registered():
+    assert registry.get_for_path("src/Main.java").language == "java"
+    assert registry.get_for_path("src/Service.cs").language == "csharp"

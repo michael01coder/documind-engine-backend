@@ -92,3 +92,17 @@
   - Fixed Ruff class-attribute and unused-variable issues.
 - **Verified By:** AST tests passed. Ruff checks, formatting checks, and Python compilation passed.
 - **Next Step:** Implement Java and C# AST parsing.
+
+## 2026-12-31 — Phase 3.4: Java + C# AST Parsing
+
+- **Branch:** `feature/java-csharp-ast`
+- **What Changed:**
+  - Implemented Java AST parser using Tree-sitter.
+  - Added extraction of classes, interfaces, methods, constructors, enums, records and annotations.
+  - Implemented C# AST parser using Tree-sitter.
+  - Added extraction of classes, interfaces, structs, records, methods, constructors, properties, indexers and events.
+  - Integrated Java and C# extensions into the existing parser registry.
+  - Preserved symbol relationships, source line ranges and SHA-256 content hashes.
+  - Added parser tests for both languages, including syntax-error handling.
+- **Verified By:** 18 AST tests passed. Ruff and Python compilation checks passed.
+- **Next Step:** Implement VB.NET AST parsing and complete multi-language AST integration.
