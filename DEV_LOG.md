@@ -66,3 +66,29 @@
   - Integrated snapshot operations with existing Project relationships.
 - **Verified By:** Snapshot creation, version numbering, listing, retrieval, updating, and deletion successfully verified against PostgreSQL. Confirmed project records and remaining snapshots are preserved after deletion.
 - **Next Step:** Complete Snapshot CRUD automated testing and move towards ZIP ingestion and AST parsing integration.
+
+## 2026-12-31 — Phase 3.1 & 3.2: AST Foundation & Python Parsing
+- **Branch:** `feature/ast-parser-chunker`
+- **What Changed:**
+  - Established the common AST parser interface and parser registry.
+  - Integrated Tree-sitter using `tree-sitter-language-pack`.
+  - Implemented the unified source parsing and chunking service.
+  - Added Python AST parsing for classes, functions, methods, and decorated definitions.
+  - Captured symbol names, types, parent relationships, and exact source line ranges.
+  - Added SHA-256 content hashing for extracted code symbols.
+  - Added syntax-error reporting and unsupported-file handling.
+  - Resolved Tree-sitter 2.x API compatibility.
+- **Verified By:** 9 AST tests passed. Ruff checks, formatting checks, and Python compilation passed.
+- **Next Step:** Implement JavaScript and TypeScript AST parsing.
+
+## 2026-12-31 — Phase 3.3: JavaScript & TypeScript AST Parsing
+- **Branch:** `feature/ast-parser-chunker`
+- **What Changed:**
+  - Implemented Tree-sitter-based JavaScript and TypeScript parsers.
+  - Added support for `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx`.
+  - Added extraction of functions, classes, methods, interfaces, and type aliases.
+  - Integrated both parsers into the existing parser registry.
+  - Added tests for JavaScript, TypeScript, arrow functions, and TSX components.
+  - Fixed Ruff class-attribute and unused-variable issues.
+- **Verified By:** AST tests passed. Ruff checks, formatting checks, and Python compilation passed.
+- **Next Step:** Implement Java and C# AST parsing.
