@@ -32,7 +32,7 @@
 - **Verified By:** 6 ZIP extractor tests passed.
 - **Next Step:** Zip extraction hardening
 
-## 2026-12-30 — Phase 2.3: ZIP Extractor Hardening
+## 2026-12-30 — ZIP Extractor Hardening
 - **Branch:** `feature/zip-extractor-hardening`
 - **Commit:** `feat(zip): prevent duplicate archive path extraction`, `git commit -m "style(zip): format extractor security tests`, `test(zip): complete extraction security verification`
 - **What Changed:**
@@ -54,3 +54,15 @@
   - Added API tests for Project CRUD operations.
 - **Verified By:** All Project CRUD operations successfully tested against PostgreSQL through Swagger. Ruff and Python compilation checks passed.
 - **Next Step:** Implement Snapshot CRUD and project version management.
+
+## 2026-12-31 — Snapshot CRUD & Lifecycle Management
+- **Branch:** `feature/snapshot-crud`
+- **Commit:** `feat(api): implement snapshot CRUD endpoints`
+- **What Changed:**
+  - Implemented Snapshot creation, listing, retrieval, updating, and deletion endpoints.
+  - Added automatic snapshot version numbering within each project.
+  - Added snapshot status and metadata management.
+  - Added database-level unique constraint for project and snapshot version.
+  - Integrated snapshot operations with existing Project relationships.
+- **Verified By:** Snapshot creation, version numbering, listing, retrieval, updating, and deletion successfully verified against PostgreSQL. Confirmed project records and remaining snapshots are preserved after deletion.
+- **Next Step:** Complete Snapshot CRUD automated testing and move towards ZIP ingestion and AST parsing integration.
