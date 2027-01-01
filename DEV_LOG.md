@@ -131,3 +131,17 @@
 - **Next Step:** Complete CI verification and merge into main, then implement AST symbol relationship extraction and dependency analysis in Phase 3.7.
 
 
+## 2027-01-01 — Phase 3.7: AST Symbol Relationships & Dependency Analysis
+
+- **Branch:** `feature/ast-relationships`
+- **What Changed:**
+  - Implemented AST-based relationship extraction across supported languages.
+  - Added import and dependency reference extraction.
+  - Added Python class inheritance and function/method call detection.
+  - Added inheritance relationship evidence for Java and C#.
+  - Preserved source file paths and line references for extracted relationships.
+  - Added file-level error isolation during relationship extraction.
+  - Added unit and integration tests for imports, inheritance, method calls and error handling.
+- **Verified By:** Relationship extraction tests, complete test suite, Ruff checks, formatting checks and Python compilation checks passed.
+- **Next Step:** Implement repository-wide symbol indexing and cross-file dependency resolution in Phase 3.8.
+
